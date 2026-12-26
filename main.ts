@@ -6,7 +6,8 @@
 // Dijon underneath to cut the richness. Frying low under a lid traps
 // just enough steam to melt the centre before the crust over-browns,
 // and the one-minute rest lets the cheese set so the corner-to-corner
-// cut pulls instead of spilling.
+// cut pulls instead of spilling. The guards below keep the line within
+// the gate's limit and naming the bread and Dijon it depends on.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -21,6 +22,9 @@ if (entry.length > 200) {
 }
 if (recipe.includes("\n") || recipe.trim().length === 0) {
   throw new Error("entry must be exactly one non-empty line");
+}
+if (!recipe.includes("sourdough") || !recipe.includes("Dijon")) {
+  throw new Error("recipe must name its bread and its Dijon");
 }
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
